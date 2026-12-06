@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article and repository."
+title: "Water Quality Decision-Support Analysis"
+version: 1.0.0
+date-released: 2026-08-26
+authors:
+  - family-names: "REPLACE"
+    given-names: "REPLACE"
+repository-code: "https://github.com/REPLACE/water-quality-decision-support"

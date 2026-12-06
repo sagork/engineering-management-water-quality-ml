@@ -1,0 +1,17 @@
+name: water-quality-decision-support
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - lightgbm
+  - xgboost
+  - shap
+  - matplotlib
+  - openpyxl
+  - pyyaml
+  - joblib
+  - pytest

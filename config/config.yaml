@@ -1,0 +1,60 @@
+project:
+  name: water-quality-decision-support
+  seed: 42
+  output_dir: outputs
+
+data:
+  raw_file: data/raw/Irreland Wtaer quality data_2010-2023.csv
+  processed_file: data/processed/research_ready_2010_2023.csv
+  date_column: Date
+  area_column: Area
+  waterbody_column: Waterbody Type
+  score_column: CCME_Values
+  category_column: CCME_WQI
+  target_column: Risk3
+
+periods:
+  development: [2010, 2019]
+  validation: [2020, 2021]
+  test: [2022, 2023]
+
+predictors:
+  physicochemical:
+    - Ammonia (mg/l)
+    - Biochemical Oxygen Demand (mg/l)
+    - Dissolved Oxygen (mg/l)
+    - Orthophosphate (mg/l)
+    - pH (ph units)
+    - Temperature (cel)
+    - Nitrogen (mg/l)
+    - Nitrate (mg/l)
+  contextual:
+    - Waterbody Type
+    - Month
+    - Season
+    - Year
+  leakage_reduced:
+    - Dissolved Oxygen (mg/l)
+    - pH (ph units)
+    - Temperature (cel)
+    - Nitrogen (mg/l)
+    - Waterbody Type
+    - Month
+    - Season
+    - Year
+
+physical_ranges:
+  Ammonia (mg/l): [0, 50]
+  Biochemical Oxygen Demand (mg/l): [0, 100]
+  Dissolved Oxygen (mg/l): [0, 20]
+  Orthophosphate (mg/l): [0, 50]
+  pH (ph units): [0, 14]
+  Temperature (cel): [0, 40]
+  Nitrogen (mg/l): [0, 40]
+  Nitrate (mg/l): [0, 100]
+
+training:
+  max_training_rows: 60000
+  spatial_max_rows: 45000
+  grouped_folds: 5
+  conformal_alpha: 0.10
